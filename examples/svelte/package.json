@@ -1,0 +1,23 @@
+{
+  "name": "example-svelte",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --bun vite",
+    "check": "bun --bun svelte-check --tsconfig ./tsconfig.json",
+    "build": "bun --bun vite build",
+    "verify": "bun run check && bun run build"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "bits-ui": "2.24.3",
+    "modal-as-promise": "workspace:*",
+    "svelte": "5.57.3"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "svelte-check": "4.7.8",
+    "typescript": "6.0.3",
+    "vite": "8.3.6"
+  }
+}

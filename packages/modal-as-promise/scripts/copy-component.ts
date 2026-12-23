@@ -1,4 +1,4 @@
-const source = new URL('../src/lib/', import.meta.url)
+const source = new URL('../src/', import.meta.url)
 const destination = new URL('../dist/', import.meta.url)
 
 for (const component of ['svelte/ModalHost.svelte', 'bits-ui/BitsModalHost.svelte']) {

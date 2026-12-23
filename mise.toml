@@ -6,7 +6,7 @@ description = "Install the development dependencies"
 run = "bun install --frozen-lockfile"
 
 [tasks.dev]
-description = "Run the Svelte demo"
+description = "Run the Svelte example against the library source"
 run = "bun run dev"
 
 [tasks.build]
@@ -14,5 +14,5 @@ description = "Build the Svelte library"
 run = "bun run build"
 
 [tasks.verify]
-description = "Check types, run tests, and build the library and demo"
+description = "Check types, run tests, and build the library and the example"
 run = "bun run verify"

@@ -3,8 +3,8 @@
   "compilerOptions": {
     "declaration": true,
     "noEmit": false,
-    "rootDir": "./src/lib",
+    "rootDir": "./src",
     "outDir": "./dist"
   },
-  "include": ["src/lib/**/*.ts"]
+  "include": ["src/**/*.ts"]
 }

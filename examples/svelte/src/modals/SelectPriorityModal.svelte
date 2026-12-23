@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import type { ModalProps } from '../lib/index.js'
-  import { priorities, type Priority } from './task.js'
+  import type { ModalProps } from 'modal-as-promise'
+  import { priorities, type Priority } from '../task.js'
 
   let { priority, modal }: ModalProps<{ priority: Priority }, Priority> = $props()
   const initial = untrack(() => priority)

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { getModals, type ModalResult } from '../lib/index.js'
-  import EditTaskModal from './EditTaskModal.svelte'
+  import type { ModalResult } from 'modal-as-promise'
+  import { useModals } from './modals/index.js'
   import { initialTasks, priorities, type Task } from './task.js'
 
-  const { ask } = getModals()
+  const modals = useModals()
   let tasks = $state([...initialTasks])
   let result = $state<ModalResult<Task>>()
   let error = $state<string>()
@@ -11,7 +11,7 @@
   async function edit(task: Task): Promise<void> {
     error = undefined
     try {
-      result = await ask(EditTaskModal, { title: 'Editar tarea', props: { task } })
+      result = await modals.editTask(task)
       if (result.ok) {
         const edited = result.value
         tasks = tasks.map((item) => item.id === edited.id ? edited : item)
@@ -49,11 +49,9 @@
     </section>
 
     <section class="inspector" aria-labelledby="inspector-title">
-      <h2 id="inspector-title">Resultado de <code>ask()</code></h2>
-      <pre class="example"><code><span>const</span> result = <span>await</span> ask(
-  EditTaskModal,
-  {'{ title: "Editar tarea", props: { task } },'}
-)</code></pre>
+      <h2 id="inspector-title">Resultado de <code>editTask()</code></h2>
+      <pre class="example"><code><span>const</span> result = <span>await</span> modals.editTask(task)
+<span>if</span> (!result.ok) <span>return</span></code></pre>
       <div class="output" aria-live="polite">
         {#if error}
           <p>{error}</p>

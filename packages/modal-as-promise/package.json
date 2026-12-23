@@ -1,0 +1,47 @@
+{
+  "name": "modal-as-promise",
+  "version": "0.1.0",
+  "description": "Typed, awaitable dialogs for Svelte 5.",
+  "type": "module",
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./bits-ui": {
+      "types": "./dist/bits-ui/index.d.ts",
+      "svelte": "./dist/bits-ui/index.js",
+      "default": "./dist/bits-ui/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "check": "bun --bun svelte-check --tsconfig ./tsconfig.json",
+    "test": "bun test",
+    "build": "bun --bun tsc -p tsconfig.package.json && bun scripts/copy-component.ts",
+    "verify": "bun run check && bun run test && bun run build"
+  },
+  "peerDependencies": {
+    "bits-ui": "^2.24.0",
+    "svelte": "^5.40.0"
+  },
+  "peerDependenciesMeta": {
+    "bits-ui": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@internationalized/date": "3.12.4",
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@types/bun": "1.4.2",
+    "bits-ui": "2.24.3",
+    "puppeteer-core": "26.3.0",
+    "svelte": "5.57.3",
+    "svelte-check": "4.7.8",
+    "typescript": "6.0.3",
+    "vite": "8.3.6"
+  }
+}

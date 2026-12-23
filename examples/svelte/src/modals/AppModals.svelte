@@ -1,16 +1,12 @@
 <script lang="ts">
   import { Dialog } from 'bits-ui'
-  import { BitsModalHost } from '../lib/bits-ui/index.js'
-  import { ModalHost } from '../lib/index.js'
-  import TaskBoard from './TaskBoard.svelte'
+  import { ModalHost } from 'modal-as-promise'
+  import { BitsModalHost } from 'modal-as-promise/bits-ui'
+  import type { Snippet } from 'svelte'
 
-  const host = new URLSearchParams(location.search).get('host') === 'bits' ? 'bits' : 'native'
+  // An app would pick one host. The example renders both to compare them.
+  let { host, children }: { host: 'native' | 'bits'; children: Snippet } = $props()
 </script>
-
-<nav class="hosts" aria-label="Host del modal">
-  <a href="?host=native" aria-current={host === 'native' ? 'page' : undefined}>&lt;dialog&gt; nativo</a>
-  <a href="?host=bits" aria-current={host === 'bits' ? 'page' : undefined}>Bits UI</a>
-</nav>
 
 {#if host === 'bits'}
   <BitsModalHost>
@@ -24,7 +20,7 @@
         </Dialog.Content>
       </Dialog.Portal>
     {/snippet}
-    <TaskBoard />
+    {@render children()}
   </BitsModalHost>
 {:else}
   <ModalHost dialogClass="demo-panel demo-dialog">
@@ -33,6 +29,6 @@
       {#if description}<p {...descriptionProps}>{description}</p>{/if}
       {@render body()}
     {/snippet}
-    <TaskBoard />
+    {@render children()}
   </ModalHost>
 {/if}

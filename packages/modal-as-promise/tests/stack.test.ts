@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test'
-import { createModalStack, type ModalEntry } from '../src/lib/core/stack.js'
-import type { ModalControls } from '../src/lib/core/types.js'
+import { createModalStack, type ModalEntry } from '../src/core/stack.js'
+import type { ModalControls } from '../src/core/types.js'
 
 function setup() {
   let entries: readonly ModalEntry<ModalControls<string>>[] = []

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { Select } from 'bits-ui'
   import { untrack } from 'svelte'
-  import { getModals, type ModalProps } from '../lib/index.js'
+  import { getModals, type ModalProps } from 'modal-as-promise'
   import SelectPriorityModal from './SelectPriorityModal.svelte'
-  import { assignees, priorities, type Task } from './task.js'
+  import { assignees, priorities, type Task } from '../task.js'
 
   let { task, modal }: ModalProps<{ task: Task }, Task> = $props()
   const { ask } = getModals()
