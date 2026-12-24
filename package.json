@@ -1,12 +1,12 @@
 {
-  "name": "modal-as-promise-workspace",
+  "name": "ask-svelte-workspace",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.5.0",
   "workspaces": ["packages/*", "examples/*"],
   "scripts": {
-    "build": "bun run --cwd packages/modal-as-promise build",
+    "build": "bun run --cwd packages/ask-svelte build",
     "dev": "bun run build && bun run --cwd examples/svelte dev",
-    "verify": "bun run --cwd packages/modal-as-promise verify && bun run --cwd examples/svelte verify"
+    "verify": "bun run --cwd packages/ask-svelte verify && bun run --cwd examples/svelte verify && bun run --cwd examples/comparison verify"
   }
 }

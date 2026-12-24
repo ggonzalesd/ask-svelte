@@ -92,12 +92,9 @@ code, pre { font-family: ui-monospace, monospace; }
 .button.primary { color: #fff; background: var(--green); }
 .button.primary:hover:not(:disabled) { background: #1d5644; }
 
-.hosts { display: flex; gap: 1rem; justify-content: end; padding: 1rem 1.5rem 0; font-size: 0.9rem; }
-.hosts a { color: var(--muted); }
-.hosts a[aria-current] { color: var(--green); font-weight: 700; text-decoration: none; }
 .assignee { margin-left: 0.4rem; font-size: 0.8rem; color: var(--muted); }
 
-.demo-panel {
+.modal {
   width: min(32rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
   padding: 1.5rem;
@@ -109,26 +106,12 @@ code, pre { font-family: ui-monospace, monospace; }
   background: #fffefa;
   box-shadow: 0 1.25rem 4rem #0003;
 }
-.demo-panel h2, .demo-panel [data-dialog-title] { margin: 0 0 1.25rem; font-size: 1.25rem; font-weight: 700; }
-.demo-panel h2:focus { outline: none; }
-.demo-panel h2 + p, .demo-panel [data-dialog-description] { margin: -0.85rem 0 1.25rem; color: var(--muted); }
+.modal.wide { width: min(42rem, calc(100% - 2rem)); }
+.modal [data-dialog-title] { margin: 0 0 1.25rem; font-size: 1.25rem; font-weight: 700; }
+.modal [data-dialog-description] { margin: -0.85rem 0 1.25rem; color: var(--muted); }
 
-.demo-dialog, .demo-dialog::backdrop {
-  opacity: 0;
-  transition: opacity 160ms, display 160ms allow-discrete, overlay 160ms allow-discrete;
-}
-.demo-dialog[open], .demo-dialog[open]::backdrop { opacity: 1; }
-@starting-style {
-  .demo-dialog[open], .demo-dialog[open]::backdrop { opacity: 0; }
-}
-.demo-dialog::backdrop, .demo-overlay { background: #14291f99; }
-
-.demo-overlay { position: fixed; inset: 0; }
-.demo-content { position: fixed; inset: 0; height: fit-content; margin: auto; }
-.demo-overlay, .demo-content { animation: fade-in 160ms; }
-.demo-overlay[data-state="closed"], .demo-content[data-state="closed"] { animation: fade-out 160ms forwards; }
-@keyframes fade-in { from { opacity: 0; } }
-@keyframes fade-out { to { opacity: 0; } }
+.modal-overlay { position: fixed; inset: 0; background: #14291f99; }
+.modal { position: fixed; inset: 0; height: fit-content; margin: auto; }
 
 .select-list { z-index: 1; padding: 0.3rem; border: 1px solid var(--line); border-radius: 0.5rem; background: #fff; box-shadow: 0 0.5rem 1.5rem #0002; }
 .select-item { min-width: 9rem; padding: 0.4rem 0.6rem; border-radius: 0.3rem; font-weight: 400; cursor: pointer; }
@@ -164,3 +147,10 @@ code, pre { font-family: ui-monospace, monospace; }
   .page { width: calc(100% - 2rem); }
   .workspace { grid-template-columns: 1fr; }
 }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.4rem; }
+.toasts { position: fixed; z-index: 1; left: 1rem; bottom: 1rem; display: grid; gap: 0.5rem; width: min(22rem, calc(100% - 2rem)); }
+.toast, .notice { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 0.6rem; background: #fffefa; box-shadow: 0 0.5rem 1.5rem #0002; }
+.notice { position: fixed; z-index: 1; top: 1rem; left: 50%; translate: -50%; width: min(28rem, calc(100% - 2rem)); }
+.panel { position: fixed; inset: 0 0 0 auto; width: min(22rem, 100%); padding: 1.5rem; border-left: 1px solid var(--line); background: #fffefa; box-shadow: 0 0 2rem #0002; }
+.panel h2 { margin: 0 0 1.25rem; font-size: 1.25rem; }

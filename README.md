@@ -1,9 +1,10 @@
-# modal-as-promise
+# ask-svelte
 
-Typed, awaitable, headless modals for Svelte 5. See the [package README](packages/modal-as-promise/README.md) for setup and usage.
+Open a Svelte 5 component and await its typed output. See the [package README](packages/ask-svelte/README.md) for setup and usage.
 
-- `packages/modal-as-promise` is the published library.
-- `examples/svelte` is an app that uses it through its public imports, with a native and a Bits UI host.
+- `packages/ask-svelte` is the published library.
+- `examples/svelte` is an app that uses it through its public imports, with modals, toasts, a queue, and a panel.
+- `examples/comparison` builds the same screen with and without the library, on a native `<dialog>` and on Bits UI. The same tests run against all four. `bun run --cwd examples/comparison measure` prints their size.
 
 ## Develop
 

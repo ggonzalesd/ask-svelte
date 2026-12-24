@@ -1,7 +1,0 @@
-.panel { width: 20rem; overflow: auto; background: white; }
-dialog.panel { opacity: 0; transition: opacity 100ms, display 100ms allow-discrete, overlay 100ms allow-discrete; }
-dialog.panel[open] { opacity: 1; }
-.overlay { position: fixed; inset: 0; background: #0006; }
-.content { position: fixed; inset: 0; height: fit-content; margin: auto; }
-.content[data-state="closed"] { animation: fade-out 100ms forwards; }
-@keyframes fade-out { to { opacity: 0; } }

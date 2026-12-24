@@ -1,0 +1,26 @@
+{
+  "name": "example-comparison",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --bun vite",
+    "check": "bun --bun svelte-check --tsconfig ./tsconfig.json",
+    "test": "bun test",
+    "measure": "bun scripts/measure.ts",
+    "verify": "bun run check && bun run test"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "ask-svelte": "workspace:*",
+    "bits-ui": "2.24.3",
+    "svelte": "5.57.3"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@types/bun": "1.4.2",
+    "puppeteer-core": "26.3.0",
+    "svelte-check": "4.7.8",
+    "typescript": "6.0.3",
+    "vite": "8.3.6"
+  }
+}

@@ -1,0 +1,9 @@
+body { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 2rem; font-size: 0.9rem; }
+li { margin-bottom: 0.5rem; }
+button, input { font: inherit; }
+.modal { position: fixed; inset: 0; width: min(26rem, 90%); height: fit-content; margin: auto; padding: 0; border: 1px solid #ccc; border-radius: 0.6rem; background: #fff; }
+.modal-body { padding: 1.25rem; }
+.modal h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+.overlay { position: fixed; inset: 0; background: #0006; }
+.modal::backdrop { background: #0006; }
