@@ -2,6 +2,12 @@
   "name": "ask-svelte",
   "version": "0.1.0",
   "description": "Open a Svelte 5 component and await its typed output.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ggonzalesd/ask-svelte.git",
+    "directory": "packages/ask-svelte"
+  },
   "type": "module",
   "svelte": "./dist/index.js",
   "types": "./dist/index.d.ts",
