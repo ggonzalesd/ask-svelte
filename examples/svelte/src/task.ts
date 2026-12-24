@@ -8,11 +8,14 @@ export const assignees = ['Ana', 'Bruno', 'Carla', 'Diego', 'Elena'] as const
 
 export type Priority = keyof typeof priorities
 
-export interface Task {
-  readonly id: number
+export interface TaskDraft {
   readonly title: string
   readonly priority: Priority
   readonly assignee: string
+}
+
+export interface Task extends TaskDraft {
+  readonly id: number
 }
 
 export const initialTasks: readonly Task[] = [

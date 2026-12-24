@@ -1,9 +1,13 @@
 <script lang="ts">
   import type { AskResult } from 'ask-svelte'
   import { askConfirm, askEdit } from './dialogs.js'
+  import ConflictModal from './import/ConflictModal.svelte'
+  import { importTasks, type Change } from './import/import-flow.js'
+  import ImportModal from './import/ImportModal.svelte'
+  import UploadModal from './import/UploadModal.svelte'
   import Notice from './queue/Notice.svelte'
   import Details from './panel/Details.svelte'
-  import { panel, queue, toasts } from './stacks.js'
+  import { modals, panel, queue, toasts } from './stacks.js'
   import { editTask, removeTasks } from './task-flows.js'
   import Toast from './toasts/Toast.svelte'
   import { initialTasks, priorities, type Task } from './task.js'
@@ -33,12 +37,38 @@
   }
 
   async function removeAll(): Promise<void> {
-    const removed = await removeTasks(tasks, { askConfirm, remove })
+    const removed = await removeTasks(tasks, {
+      askConfirm: (question) => askConfirm(question, { confirm: 'Sí, eliminar' }),
+      remove,
+    })
     showToast(`Eliminadas: ${removed}`)
   }
 
   async function remove(removed: Task): Promise<void> {
     tasks = tasks.filter((task) => task.id !== removed.id)
+  }
+
+  async function importMany(): Promise<void> {
+    const imported = await importTasks(tasks, {
+      askDrafts: () => modals.ask({ component: ImportModal }),
+      askConflict: (input) => modals.ask({ component: ConflictModal, input }),
+      askUpload: (input) => modals.ask({ component: UploadModal, input, props: { save: saveChange } }),
+    })
+    if (imported !== undefined) showToast(`Importadas: ${imported}`)
+  }
+
+  // Stands in for a server. The second save fails once, to show the retry.
+  let saves = 0
+  async function saveChange({ draft, replaces }: Change, signal: AbortSignal): Promise<void> {
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    signal.throwIfAborted()
+    if (++saves === 2) throw new Error('Se perdió la conexión')
+
+    if (replaces === undefined) {
+      tasks = [...tasks, { ...draft, id: Math.max(0, ...tasks.map(({ id }) => id)) + 1 }]
+    } else {
+      tasks = tasks.map((task) => task.id === replaces ? { ...draft, id: replaces } : task)
+    }
   }
 
   function showToast(input: string): void {
@@ -54,6 +84,7 @@
   </header>
 
   <div class="toolbar">
+    <button class="button secondary" onclick={importMany}>Importar tareas</button>
     <button class="button secondary" onclick={showNotices}>Encolar 3 avisos</button>
     <button class="button secondary" onclick={() => panel.ask({ component: Details, input: 1 })}>Abrir panel</button>
     <button class="button secondary" onclick={() => showToast('Hola')}>Mostrar toast</button>

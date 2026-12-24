@@ -9,6 +9,8 @@ export type AskProps<Input = void, Output = void, Props extends object = {}> = P
   readonly input: Input
   readonly resolve: (output: Output) => void
   readonly cancel: () => void
+  /** Aborts once the request settles. Pass it to nested `ask()` calls and to `fetch`. */
+  readonly signal: AbortSignal
 }
 
 export interface AnyAskProps {
@@ -22,8 +24,8 @@ type OutputOf<Props extends AnyAskProps> =
 
 // Distributes over unions so each variant keeps its own required props.
 type ExtraProps<Props> = Props extends unknown
-  ? Omit<Props, 'input' | 'resolve' | 'cancel'>
-    & { readonly input?: never; readonly resolve?: never; readonly cancel?: never }
+  ? Omit<Props, 'input' | 'resolve' | 'cancel' | 'signal'>
+    & { readonly input?: never; readonly resolve?: never; readonly cancel?: never; readonly signal?: never }
   : never
 
 export type AskRequest<Props extends AnyAskProps> = {

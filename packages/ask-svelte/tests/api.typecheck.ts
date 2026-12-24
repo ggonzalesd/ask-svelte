@@ -50,4 +50,7 @@ export function requests(signal: AbortSignal): void {
 
   // @ts-expect-error The host supplies the controls.
   void ask({ component: Notice, props: { cancel: () => {} } })
+
+  // @ts-expect-error `signal` belongs on the request, not in its props.
+  void ask({ component: Notice, props: { signal } })
 }

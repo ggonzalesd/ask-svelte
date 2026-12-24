@@ -13,7 +13,8 @@
   let { title, description, size = 'normal', onclose, children }: Props = $props()
 </script>
 
-<Dialog.Root open onOpenChange={(open) => { if (!open) onclose() }}>
+<!-- Stays open until its request settles, so `onclose` can ask before closing. -->
+<Dialog.Root bind:open={() => true, (open) => { if (!open) onclose() }}>
   <Dialog.Portal>
     <Dialog.Overlay class="modal-overlay" />
     <Dialog.Content class={`modal ${size}`}>

@@ -22,12 +22,14 @@ export function createStack(): Stack {
 
     return new Promise((resolve, reject) => {
       const id = nextId++
+      const settled = new AbortController()
 
       function settle(finish: () => void): void {
         if (!aborters.delete(id)) return
         signal?.removeEventListener('abort', abort)
         finish()
         update(entries.filter((entry) => entry.id !== id))
+        settled.abort()
       }
 
       function abort(): void {
@@ -42,6 +44,7 @@ export function createStack(): Stack {
         props: {
           ...props,
           input,
+          signal: settled.signal,
           resolve: (output: unknown) => settle(() => resolve({ ok: true, output })),
           cancel: () => settle(() => resolve({ ok: false, reason: 'cancelled' })),
         },

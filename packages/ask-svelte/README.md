@@ -53,13 +53,15 @@ Write a component. `AskProps<Input, Output, Props>` types what it receives and r
   let title = $state(untrack(() => input))
 </script>
 
-<Dialog.Root open onOpenChange={(open) => { if (!open) cancel() }}>
+<Dialog.Root bind:open={() => true, (open) => { if (!open) cancel() }}>
   <Dialog.Content>
     <input bind:value={title} />
     <button onclick={() => resolve(title)}>Save</button>
   </Dialog.Content>
 </Dialog.Root>
 ```
+
+The function binding keeps the dialog open until the request settles, so a component can also ask before it closes.
 
 Call `ask()` from anywhere in the browser: a component, a store, or a plain module.
 
@@ -89,6 +91,21 @@ Call `ask()` from anywhere in the browser: a component, a store, or a plain modu
     {/snippet}
   </Host>
   ```
+
+## Nest requests
+
+A component also receives a `signal` that aborts once its request settles. Pass it to whatever should end with the component: other `ask()` calls, `fetch`, or an upload.
+
+```ts
+let { resolve, cancel, signal }: AskProps<void, string> = $props()
+
+async function close() {
+  const discard = await modals.ask({ component: Confirm, input: 'Discard the draft?', signal })
+  if (discard.ok) cancel()
+}
+```
+
+Without it, a nested request stays open when its parent closes.
 
 ## Test a flow
 
@@ -128,5 +145,7 @@ It returns `{ ok: true, output }` or `{ ok: false, reason }`. The reason is `can
 
 - Requests are independent, so they can be nested or combined with `Promise.all`.
 - Use one `Host` per stack. Requests made before it mounts wait for it.
+- `input` is passed as is. Give it a `$state` object to update an open component.
+- TypeScript cannot infer the type of a generic component here. Name it: `component: Pick<'low' | 'high'>`.
 - On the server, `ask()` stores nothing and returns `aborted`.
 - A component unmounts as soon as it settles. For an exit animation, use a Svelte transition with `|global`.

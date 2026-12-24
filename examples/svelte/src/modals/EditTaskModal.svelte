@@ -3,17 +3,22 @@
   import { untrack } from 'svelte'
   import type { AskProps } from 'ask-svelte'
   import Modal from './Modal.svelte'
-  import SelectPriorityModal from './SelectPriorityModal.svelte'
-  import { assignees, priorities, type Task } from '../task.js'
+  import PickModal from './PickModal.svelte'
+  import { assignees, priorities, type Priority, type Task } from '../task.js'
   import { modals } from '../stacks.js'
 
-  let { input: task, resolve, cancel, size }: AskProps<Task, Task, { size?: 'normal' | 'wide' }> = $props()
+  let { input: task, resolve, cancel, signal, size }: AskProps<Task, Task, { size?: 'normal' | 'wide' }> = $props()
   let title = $state(untrack(() => task.title))
   let priority = $state(untrack(() => task.priority))
   let assignee = $state(untrack(() => task.assignee))
 
   async function selectPriority(): Promise<void> {
-    const result = await modals.ask({ component: SelectPriorityModal, input: priority })
+    const result = await modals.ask({
+      component: PickModal<Priority>,
+      input: priority,
+      props: { title: 'Elegir prioridad', options: priorities },
+      signal,
+    })
     if (result.ok) priority = result.output
   }
 

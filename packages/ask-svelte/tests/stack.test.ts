@@ -67,6 +67,37 @@ test('a signal aborts only its own request', async () => {
   expect(stack.inputs()).toEqual(['b'])
 })
 
+test('aborts the signal of a component once it settles, however it does', async () => {
+  const stack = setup()
+  const controller = new AbortController()
+  const all = [stack.open('a'), stack.open('b'), stack.open('c', controller.signal), stack.open('d')]
+  const props = all.map((_, index) => stack.props(index))
+  const aborted = () => props.map(({ signal }) => signal.aborted)
+  expect(aborted()).toEqual([false, false, false, false])
+
+  props[0]!.resolve('A')
+  expect(aborted()).toEqual([true, false, false, false])
+  props[1]!.cancel()
+  controller.abort()
+  expect(aborted()).toEqual([true, true, true, false])
+  stack.fail(new Error('Failed'))
+  await expect(all[3]!).rejects.toThrow('Failed')
+  expect(aborted()).toEqual([true, true, true, true])
+})
+
+test('a nested request closes with its parent', async () => {
+  const stack = setup()
+  const parent = stack.open('parent')
+  const child = stack.open('child', stack.props(0).signal)
+  const grandchild = stack.open('grandchild', stack.props(1).signal)
+
+  stack.props(0).resolve('done')
+  expect(await parent).toEqual({ ok: true, output: 'done' })
+  expect(await child).toEqual({ ok: false, reason: 'aborted' })
+  expect(await grandchild).toEqual({ ok: false, reason: 'aborted' })
+  expect(stack.inputs()).toEqual([])
+})
+
 test('abort settles every request of that stack only', async () => {
   const modals = setup()
   const toasts = setup()

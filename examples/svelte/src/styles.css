@@ -10,10 +10,10 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: 0.55; }
-button:focus-visible, input:focus-visible { outline: 2px solid #368a6c; outline-offset: 3px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #368a6c; outline-offset: 3px; }
 p { margin: 0; }
 code, pre { font-family: ui-monospace, monospace; }
 
@@ -119,7 +119,7 @@ code, pre { font-family: ui-monospace, monospace; }
 
 .modal-form { display: grid; gap: 1.1rem; }
 .field { display: grid; gap: 0.4rem; font-weight: 650; }
-.field input {
+.field :is(input, textarea) {
   width: 100%;
   min-height: 2.55rem;
   padding: 0.5rem 0.65rem;
@@ -130,8 +130,8 @@ code, pre { font-family: ui-monospace, monospace; }
 }
 .field .button { justify-self: start; }
 .modal-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.55rem; margin-top: 0.45rem; }
-.priority-options { display: grid; gap: 0.55rem; padding: 0; margin: 0; border: 0; }
-.priority-options label {
+.options { display: grid; gap: 0.55rem; padding: 0; margin: 0; border: 0; }
+.options label {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -141,7 +141,7 @@ code, pre { font-family: ui-monospace, monospace; }
   border-radius: 0.5rem;
   cursor: pointer;
 }
-.priority-options input { accent-color: var(--green); }
+.options input { accent-color: var(--green); }
 
 @media (max-width: 45rem) {
   .page { width: calc(100% - 2rem); }
@@ -154,3 +154,9 @@ code, pre { font-family: ui-monospace, monospace; }
 .notice { position: fixed; z-index: 1; top: 1rem; left: 50%; translate: -50%; width: min(28rem, calc(100% - 2rem)); }
 .panel { position: fixed; inset: 0 0 0 auto; width: min(22rem, 100%); padding: 1.5rem; border-left: 1px solid var(--line); background: #fffefa; box-shadow: 0 0 2rem #0002; }
 .panel h2 { margin: 0 0 1.25rem; font-size: 1.25rem; }
+
+.drafts { display: grid; gap: 0.55rem; padding: 0; margin: 0; list-style: none; }
+.drafts li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+.drafts li > :first-child { flex: 1; font-weight: 650; }
+.check { display: flex; align-items: center; gap: 0.5rem; }
+progress { width: 100%; accent-color: var(--green); }
